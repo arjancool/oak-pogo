@@ -15,6 +15,8 @@ Alle noemenswaardige wijzigingen in OAK. De opbouw volgt [Keep a Changelog](http
 
 ### Beveiliging
 
+- react-router gaat van 7.18.4 naar 7.18.8, jsdom van 26 naar 31 en de Python-image naar een nieuwere build van 3.13.18. Ook cross-spawn, semver, parse5 en minimatch zijn bijgewerkt. `npm audit` en Grype vonden hierin lekken met ernst hoog en kritiek, waardoor CI sinds 30 november faalde en er geen nieuwe image meer verscheen.
+- `frontend/package.json` zet minimatch niet meer vast met `overrides`. eslint en typescript-eslint vragen nu zelf minimatch 11.
 - opentelemetry-api, dat met FastAPI meekomt, gaat van 1.45.1 naar 1.45.2. Grype vond in 1.45.1 een lek met ernst gemiddeld (GHSA-mf5v-w3w3-f6cg). Dependabot werkt alleen pakketten bij die OAK zelf noemt, dus deze update bleef liggen.
 - De image bevat geen pip meer. pip is alleen nodig tijdens het bouwen, en het nam eigen, oudere kopieën van urllib3, msgpack en setuptools mee. Trivy meldde daarin vijf lekken met ernst hoog. CI controleert nu dat pip ontbreekt.
 - De ontwikkelgereedschappen gebruiken minimatch 11.0.4 in plaats van 10.2.6, zodat `npm audit` geen meldingen meer geeft. eslint en typescript-eslint vragen zelf nog versie 10. Daarom zet `frontend/package.json` de versie vast met `overrides`, zie `docs/SECURITY.md`. eslint controleert dezelfde bestanden als voorheen. De image verandert hierdoor niet.

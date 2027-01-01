@@ -288,7 +288,6 @@ export function Evolution({ data, onPick }: { data: PokedexSpecies; onPick: (dex
                 values={{ name: step.to_name }}
                 // Escaped for the markup, then shown as text again, as in AccountsPage (issue #55).
                 tOptions={{ interpolation: { escapeValue: true } }}
-                shouldUnescape
                 components={{ target: <button className="text-oak-400 underline" onClick={() => onPick(step.dex, step.to_key)} /> }}
               />
               <span className="text-muted">: {stepNeeds(t, step).join(", ")}</span>

@@ -9,7 +9,7 @@
 # --- frontend -----------------------------------------------------------------------------------
 # The built files are the same on every platform, so this stage always runs natively, also when
 # the image is built for arm64 on an amd64 machine.
-FROM --platform=$BUILDPLATFORM node:26.13.1-bookworm-slim@sha256:5df79989ed685e09f0a98019db4cebfb22fb9df1a53c0161664a011f7ff6b0f1 AS frontend
+FROM --platform=$BUILDPLATFORM node:26.15.1-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS frontend
 WORKDIR /src/frontend
 ENV npm_config_fund=false npm_config_audit=false npm_config_update_notifier=false
 COPY frontend/package.json frontend/package-lock.json ./
@@ -18,7 +18,7 @@ COPY frontend/ ./
 RUN npm run build
 
 # --- backend dependencies -----------------------------------------------------------------------
-FROM python:3.13.18-slim-bookworm@sha256:a5a7017efc5969e00ae2b91c8eb0631049a569652aa4ffc4501769049ae45c72 AS backend-deps
+FROM python:3.13.18-slim-bookworm@sha256:e7eb637a371cde6969075753238611dfda78dc9eeea4b5790708ebf4f1addee7 AS backend-deps
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1 PYTHONDONTWRITEBYTECODE=1 UV_PYTHON_DOWNLOADS=never
 WORKDIR /src
 COPY backend/build-requirements.txt backend/pyproject.toml backend/uv.lock ./
@@ -34,7 +34,7 @@ RUN python -m pip install --require-hashes -r build-requirements.txt \
     && /opt/venv/bin/python -m pip uninstall --yes pip
 
 # --- runtime ------------------------------------------------------------------------------------
-FROM python:3.13.18-slim-bookworm@sha256:a5a7017efc5969e00ae2b91c8eb0631049a569652aa4ffc4501769049ae45c72 AS runtime
+FROM python:3.13.18-slim-bookworm@sha256:e7eb637a371cde6969075753238611dfda78dc9eeea4b5790708ebf4f1addee7 AS runtime
 
 ARG OAK_VERSION=dev
 ARG OAK_BUILD_SHA=unknown

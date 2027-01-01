@@ -44,6 +44,15 @@ describe("evolution names in the Pokédex", () => {
     expect(screen.queryByText(/&#39;/)).not.toBeInTheDocument();
   });
 
+  it("shows a name that looks like an HTML entity as it is", () => {
+    render(
+      <MemoryRouter>
+        <Evolution data={species("Mr. &amp; Mime")} onPick={() => undefined} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("button", { name: "Mr. &amp; Mime" })).toBeInTheDocument();
+  });
+
   it("never turns a name into markup", () => {
     const { container } = render(
       <MemoryRouter>

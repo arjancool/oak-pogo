@@ -128,7 +128,6 @@ function AccountCard({ account }: { account: Account }) {
             values={{ name: account.nickname }}
             components={{ b: <b /> }}
             tOptions={{ interpolation: { escapeValue: true } }}
-            shouldUnescape
           />
         </p>
         <Input className="mt-3" value={confirm} onChange={(e) => setConfirm(e.target.value)} aria-label={t("admin.accounts.deleteConfirmName")} />

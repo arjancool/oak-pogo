@@ -11,6 +11,9 @@
 #                         geen run op main
 # De releasejob bouwt de image één keer voor amd64 en arm64, zet hem zonder tag op ghcr.io,
 # test precies die image per platform en geeft hem pas daarna de tags (audit F08).
+#
+# Mislukt een run op main, dan verschijnt er geen image. De laatste job maakt daar een issue van en
+# sluit dat weer zodra main groen is (scripts/ci_report_main.sh).
 name: CI
 
 on:
@@ -311,3 +314,27 @@ jobs:
           # shellcheck disable=SC2086
           docker buildx imagetools create $tags "$IMAGE@$DIGEST"
           docker buildx imagetools inspect "$IMAGE@$DIGEST"
+
+  report:
+    name: Melding als main mislukt
+    runs-on: ubuntu-24.04
+    needs: [backend, windows, frontend, e2e, docker, release]
+    # Also after a failure, but not for a pull request, another branch or a run somebody cancelled.
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    permissions:
+      contents: read
+      actions: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Issue bijwerken
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SHA: ${{ github.sha }}
+          EVENT: ${{ github.event_name }}
+          NEEDS: ${{ toJSON(needs) }}
+        run: scripts/ci_report_main.sh

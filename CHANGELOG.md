@@ -6,6 +6,7 @@ Alle noemenswaardige wijzigingen in OAK. De opbouw volgt [Keep a Changelog](http
 
 ### Toegevoegd
 
+- Mislukt een CI-run op `main`, dan maakt CI een issue aan met de jobs en stappen die faalden, en wijst het toe aan de eigenaar. Zo valt op dat er geen nieuwe image verschijnt. Dat bleef eind 2026 vijf weken onopgemerkt. Zolang `main` faalt, komt er per run een opmerking bij. Zodra `main` weer groen is, sluit het issue vanzelf.
 - Een filter *Enig exemplaar* in de Cleanup Manager. Klik je er twee keer op, dan zie je geen Pokémon meer die het enige exemplaar van hun soort en vorm in je inventaris zijn, zoals de meldingen *Enige exemplaar van deze soort in je collectie, maar zonder waarde in gevechten*. De API kent hiervoor `only_copy` bij `/api/v1/cleanup/recommendations`.
 - Een eventvorm, zoals Charmander, Charmeleon en Charizard met de bril van 2026, telt als kostuum: beschermd en met de kostuumpunten in de bewaarscore, met de reden *Eventvorm* en een eigen label. Het gaat om een vorm met een jaartal in de naam. Die staat in de export, dus het werkt ook als de Game Data de vorm nog niet kent. De analyses worden opnieuw berekend (engine cleanup-2.7).
 - De CSV-exports, de printbare checklist en de namen van items volgen de gekozen taal. De interface maakt de CSV en de checklist van de actielijst zelf, zodat ook de redenen vertaald zijn. De CSV van de Pokémon Box krijgt kolomnamen in de taal van de interface, of anders in de taal die de gebruiker koos. De Engelse itemnamen komen uit de spelteksten van Pokémon GO, zie `docs/DATA_SOURCES.md`.
